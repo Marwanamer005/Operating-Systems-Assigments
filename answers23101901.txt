@@ -1,0 +1,57 @@
+process_creation.c
+- fork() → Creates a new process (child) from the original process (parent).
+- It returns 0 for the child, the child's ID for the parent, and -1 if it fails.
+- if/else → Checks whether the code is running in the parent or child process, so each prints its own message.
+- getpid() → Gets the ID of the process that is currently running.
+- The program prints two lines in total: one from the parent and one from the child.
+- The output order can change because the parent and child run independently.
+
+
+file1.c + file2.c
+- file1.c → Contains the hello() function, which prints a message.
+- file2.c → Contains main() and calls the hello() function.
+- void hello(); → Tells the program that the function exists in another file.
+- gcc file1.c file2.c -o output_program → Combines both files into one executable program.
+- The linker connects the function call in file2 with the actual function in file1.
+- When the program runs, it prints: Hello from file1!
+
+
+simple_program.c + ldd
+- main() → The starting point of the program.
+- printf() → Prints "This is a simple program." on the screen.
+- return 0 → Ends the program successfully.
+- libc.so.6 → Provides standard C functions like printf().
+- linux-vdso.so.1 → Helps the program communicate with the operating system.
+- ld-linux-x86-64.so.2 → Loads the required shared libraries when the program starts.
+- ldd → Shows which shared libraries the program needs.
+- The libraries are loaded at run time, not build time.
+
+
+process Control
+- & → Runs a program in the background without blocking the terminal.
+- jobs → Shows the programs currently running in the background.
+- ps aux | grep sleep → Searches for the sleep process and shows its PID.
+- kill -STOP <PID> → Stops (pauses) a running process.
+- kill -CONT <PID> → Resumes a stopped process.
+- kill <PID> → Ends the process.
+- ps aux | grep sleep → Checks the process again to see if it is still running or has ended.
+
+
+Makefile
+- all: → Builds all three programs when you type make.
+- process_creation: → Builds the process_creation program using process_creation.c.
+- simple_program: → Builds the simple_program using simple_program.c.
+- output_program: → Builds the output_program using file1.c and file2.c.
+- gcc → Compiles the source files and creates the executable programs.
+- Tab → Required before each command so make can recognize it as a command.
+- clean: → Deletes the generated programs using rm -f.
+- make clean → Removes the executable files so you can build them again from scratch.
+
+
+Linker vs Loader
+- Linker → Works at build time and combines different files into one executable program.
+- It connects functions between files, like file1.c and file2.c.
+- gcc file1.c file2.c -o output_program → Uses the linker to combine the two files.
+- Loader → Works at run time and loads the program and the required shared libraries into memory.
+- ld-linux-x86-64.so.2 → Is the loader shown in the ldd output.
+- Main difference → The linker connects files to create the program, while the loader loads the program so it can run.
