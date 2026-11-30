@@ -4,7 +4,10 @@
 This project covers some basic Operating Systems concepts. It includes creating processes using fork(), working with multiple C files, linking and loading programs, and managing processes using Linux commands.
 
 ## Visuals
-Screenshots of the commands, programs, and their outputs are included in the screenshots folder.
+![Screenshot 1](<Screenshot 2026-11-30 180210.png>)
+![Screenshot 2](<Screenshot 2026-11-30 180405.png>)
+![Screenshot 3](<Screenshot 2026-11-30 180520.png>)
+![Screenshot 4](<Screenshot 2026-11-30 182655.png>)
 
 ## Installation
 To run this project, you need Linux, GCC, and Make installed.
