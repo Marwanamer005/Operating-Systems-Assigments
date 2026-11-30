@@ -27,15 +27,6 @@ simple_program.c + ldd
 - The libraries are loaded at run time, not build time.
 
 
-process Control
-- & → Runs a program in the background without blocking the terminal.
-- jobs → Shows the programs currently running in the background.
-- ps aux | grep sleep → Searches for the sleep process and shows its PID.
-- kill -STOP <PID> → Stops (pauses) a running process.
-- kill -CONT <PID> → Resumes a stopped process.
-- kill <PID> → Ends the process.
-- ps aux | grep sleep → Checks the process again to see if it is still running or has ended.
-
 
 Makefile
 - all: → Builds all three programs when you type make.
